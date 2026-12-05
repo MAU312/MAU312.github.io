@@ -82,6 +82,8 @@ export interface Project {
 export interface Interest {
   title: string;
   detail?: string;
+  /** Enlace opcional (por ejemplo, un perfil externo relacionado con el interés). */
+  link?: { label: string; url: string };
 }
 
 export interface Companion {

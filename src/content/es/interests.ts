@@ -4,8 +4,12 @@ export const interests: Interest[] = [
   { title: 'Running', detail: 'Rutas de 5K, 8K y 10K, y caminatas matutinas.' },
   { title: 'Gimnasio' },
   { title: 'Videojuegos', detail: 'Competitivos y cooperativos.' },
-  { title: 'Anime y manga' },
-  { title: 'Cine', detail: 'Especialmente en formato IMAX.' },
+  { title: 'Anime' },
+  {
+    title: 'Cine',
+    detail: 'Especialmente en formato IMAX.',
+    link: { label: 'Mi perfil en Letterboxd', url: 'https://letterboxd.com/MAU312/' },
+  },
   { title: 'Pokémon TCG', detail: 'Colecciono cartas.' },
 ];
 

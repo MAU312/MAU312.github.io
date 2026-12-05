@@ -56,3 +56,10 @@ test('botón de CV con descarga y archivo existente', () => {
   assert.ok(a, 'falta el enlace al CV');
   assert.match(a[0], /\sdownload/);
 });
+
+test('enlace a Letterboxd en la sección de intereses', () => {
+  const section = html.slice(html.indexOf('id="mas-alla"'), html.indexOf('id="contacto"'));
+  assert.match(section, /<a\b[^>]*href="https:\/\/letterboxd\.com\/MAU312\/"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/);
+  assert.ok(section.includes('>Anime<'), 'falta "Anime"');
+  assert.ok(!section.includes('manga'), 'no debería mencionar manga');
+});
