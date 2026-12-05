@@ -1,0 +1,192 @@
+---
+import type { Lang } from '../../i18n/config';
+import { getContent, t } from '../../i18n/utils';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Icon, { type IconName } from '../ui/Icon.astro';
+import type { ContactKind } from '../../content/types';
+import ExternalLink from '../ui/ExternalLink.astro';
+import { sectionIndex } from '../layout/sections';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { contact } = getContent(lang);
+const email = contact.links.find((l) => l.kind === 'email');
+const others = contact.links.filter((l) => l.kind !== 'email');
+const accent = t(lang, 'contact.titleAccent');
+const iconFor: Record<ContactKind, IconName> = { email: 'mail', github: 'github', linkedin: 'linkedin', other: 'external' };
+---
+
+<section id="contacto" class="section" aria-labelledby="contacto-titulo">
+  <div class="container contact">
+    <SectionHeading
+      id="contacto-titulo"
+      index={sectionIndex('contacto')}
+      path={t(lang, 'contact.path')}
+      title={t(lang, 'contact.title')}
+      accent={accent || undefined}
+    />
+
+    <p class="contact__intro" data-reveal>{contact.intro}</p>
+
+    {
+      email && (
+        <div class="contact__email" data-reveal>
+          <a class="display contact__address" href={email.url}>
+            {email.value}
+          </a>
+          <button
+            class="mono contact__copy"
+            type="button"
+            data-copy={email.value}
+            data-label-copied={t(lang, 'contact.copied')}
+            aria-label={t(lang, 'contact.copyLabel')}
+          >
+            <Icon name="copy" size={15} class="contact__copy-icon" />
+            <Icon name="check" size={15} class="contact__check-icon" />
+            <span data-copy-text>{t(lang, 'contact.copy')}</span>
+          </button>
+          <span class="visually-hidden" role="status" data-copy-status />
+        </div>
+      )
+    }
+
+    <ul role="list" class="contact__links" data-reveal>
+      {
+        others.map((l) => (
+          <li>
+            <ExternalLink class="contact__link" href={l.url} lang={lang}>
+              <Icon name={iconFor[l.kind]} size={20} />
+              <span class="contact__link-text">
+                <span class="mono contact__link-label">{l.label}</span>
+                <span class="contact__link-value">{l.value}</span>
+              </span>
+              <Icon name="external" size={16} class="contact__link-arrow" />
+            </ExternalLink>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contact {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .contact__intro {
+    max-width: 52ch;
+    font-size: 1.125rem;
+    color: var(--text-2);
+  }
+
+  .contact__email {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  .contact__address {
+    font-size: clamp(1.375rem, 5vw, 3rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-size: 0% 2px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition:
+      background-size 0.4s var(--ease),
+      color 0.2s ease;
+  }
+
+  .contact__address:hover {
+    color: var(--accent-text);
+    background-size: 100% 2px;
+  }
+
+  .contact__copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    background: none;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    color: var(--text-2);
+    cursor: pointer;
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .contact__copy:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  .contact__copy :global(.contact__check-icon),
+  .contact__copy.is-copied :global(.contact__copy-icon) {
+    display: none;
+  }
+
+  .contact__copy.is-copied :global(.contact__check-icon) {
+    display: block;
+    color: var(--accent-text);
+  }
+
+  .contact__links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    border-top: 1px solid var(--line);
+    margin-top: 1rem;
+  }
+
+  .contact__links :global(.contact__link) {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 5rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--text-2);
+    transition: color 0.2s ease;
+  }
+
+  .contact__links :global(.contact__link:hover) {
+    color: var(--text);
+  }
+
+  .contact__links :global(.contact__link-text) {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .contact__links :global(.contact__link-label) {
+    color: var(--muted);
+  }
+
+  .contact__links :global(.contact__link-value) {
+    overflow-wrap: anywhere;
+  }
+
+  .contact__links :global(.contact__link .contact__link-arrow) {
+    color: var(--muted);
+    margin-right: 1rem;
+    transition:
+      transform 0.25s var(--ease),
+      color 0.2s ease;
+  }
+
+  .contact__links :global(.contact__link:hover .contact__link-arrow) {
+    color: var(--accent-text);
+    transform: translate(2px, -2px);
+  }
+</style>

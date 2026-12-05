@@ -1,0 +1,56 @@
+---
+import type { Lang } from '../../i18n/config';
+import { t } from '../../i18n/utils';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<button
+  class="theme-toggle"
+  type="button"
+  data-theme-toggle
+  data-label-light={t(lang, 'theme.toLight')}
+  data-label-dark={t(lang, 'theme.toDark')}
+  aria-label={t(lang, 'theme.toLight')}
+>
+  <Icon name="sun" class="theme-toggle__sun" />
+  <Icon name="moon" class="theme-toggle__moon" />
+</button>
+
+<style>
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    color: var(--muted);
+    cursor: pointer;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .theme-toggle:hover {
+    color: var(--accent-text);
+    border-color: var(--line);
+  }
+
+  .theme-toggle > :global(svg) {
+    grid-area: 1 / 1;
+  }
+
+  /* En oscuro se ofrece el sol (pasar a claro); en claro, la luna. */
+  :global([data-theme='light']) .theme-toggle :global(.theme-toggle__sun),
+  :global([data-theme='dark']) .theme-toggle :global(.theme-toggle__moon) {
+    display: none;
+  }
+</style>

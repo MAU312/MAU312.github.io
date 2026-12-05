@@ -1,0 +1,91 @@
+---
+import type { Lang } from '../../i18n/config';
+import { getContent, t } from '../../i18n/utils';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Tag from '../ui/Tag.astro';
+import { sectionIndex } from '../layout/sections';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { skills } = getContent(lang);
+---
+
+<section id="habilidades" class="section" aria-labelledby="habilidades-titulo">
+  <div class="container skills">
+    <SectionHeading
+      id="habilidades-titulo"
+      index={sectionIndex('habilidades')}
+      path={t(lang, 'skills.path')}
+      title={t(lang, 'skills.title')}
+      accent={t(lang, 'skills.titleAccent')}
+    />
+
+    <div class="skills__grid">
+      {
+        skills.map((group, i) => (
+          <div class="skills__group" data-reveal>
+            <h3 class="mono skills__category">
+              <span class="skills__num">{String(i + 1).padStart(2, '0')}</span>
+              {group.category}
+            </h3>
+            <ul role="list" class="skills__list">
+              {group.items.map((item) => (
+                <Tag>{item}</Tag>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .skills__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(2rem, 5vw, 4rem);
+  }
+
+  .skills__group {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .skills__category {
+    display: flex;
+    gap: 0.75rem;
+    font-weight: 500;
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text);
+  }
+
+  .skills__num {
+    color: var(--accent-text);
+  }
+
+  .skills__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  @media (max-width: 760px) {
+    .skills__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

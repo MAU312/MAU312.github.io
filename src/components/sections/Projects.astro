@@ -1,0 +1,155 @@
+---
+import type { Lang } from '../../i18n/config';
+import type { Project } from '../../content/types';
+import { t } from '../../i18n/utils';
+import Tag from '../ui/Tag.astro';
+import Icon from '../ui/Icon.astro';
+import ExternalLink from '../ui/ExternalLink.astro';
+
+/** Lista de proyectos (se usa dentro de la sección Experiencia). */
+interface Props {
+  lang: Lang;
+  projects: Project[];
+}
+
+const { lang, projects } = Astro.props;
+---
+
+<ol role="list" class="projects">
+  {
+    projects.map((p, i) => (
+      <li class="project" data-reveal>
+        <p class="mono project__num">{String(i + 1).padStart(2, '0')}</p>
+        <div class="project__main">
+          <p class="mono project__meta">
+            <span class="project__kind">{p.kind}</span>
+            {p.context && <span>{p.context}</span>}
+          </p>
+          <h4 class="display project__name">{p.name}</h4>
+          <p class="project__desc">{p.description}</p>
+          {p.points && (
+            <ul class="project__points">
+              {p.points.map((pt) => (
+                <li>{pt}</li>
+              ))}
+            </ul>
+          )}
+          <ul role="list" class="project__stack" aria-label={t(lang, 'projects.stack')}>
+            {p.stack.map((s) => (
+              <Tag>{s}</Tag>
+            ))}
+          </ul>
+          {(p.repoUrl || p.demoUrl) && (
+            <p class="project__links">
+              {p.repoUrl && (
+                <ExternalLink class="mono link project__link" href={p.repoUrl} lang={lang}>
+                  <Icon name="github" size={16} />
+                  {t(lang, 'projects.repo')}
+                </ExternalLink>
+              )}
+              {p.demoUrl && (
+                <ExternalLink class="mono link project__link" href={p.demoUrl} lang={lang}>
+                  <Icon name="external" size={16} />
+                  {t(lang, 'projects.demo')}
+                </ExternalLink>
+              )}
+            </p>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .projects {
+    display: grid;
+  }
+
+  .project {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 1.5rem;
+    padding-block: 2rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .project:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .project__num {
+    color: var(--accent-text);
+    padding-top: 0.25rem;
+  }
+
+  .project__main {
+    display: grid;
+    align-content: start;
+    gap: 0.875rem;
+    max-width: 56rem;
+  }
+
+  .project__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    color: var(--muted);
+  }
+
+  .project__kind {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-text);
+  }
+
+  .project__name {
+    font-size: var(--fs-h3);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .project__desc {
+    color: var(--text-2);
+    max-width: 68ch;
+  }
+
+  .project__points {
+    display: grid;
+    gap: 0.5rem;
+    padding-left: 1.1rem;
+    color: var(--muted);
+    font-size: var(--fs-small);
+    max-width: 68ch;
+  }
+
+  .project__points li::marker {
+    color: var(--accent);
+  }
+
+  .project__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .project__links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .project__links :global(.project__link) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+  }
+
+  @media (max-width: 600px) {
+    .project {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.5rem;
+    }
+  }
+</style>

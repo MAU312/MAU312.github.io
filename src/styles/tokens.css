@@ -1,0 +1,55 @@
+/* Tokens de diseño. Tema oscuro por defecto; el claro se activa con [data-theme="light"]. */
+:root {
+  color-scheme: dark;
+
+  --bg: #0e0f11;
+  --surface: #15171a;
+  --surface-2: #1a1c20;
+  --line: #22252a;
+  --line-strong: #3a3d43;
+  --text: #e8e6e1;
+  --text-2: #c9c6bf;
+  --muted: #9a9893;
+  --faint: #6b6964;
+  --accent: #e8a33d;
+  --accent-ink: #0e0f11;
+  --accent-text: #e8a33d;
+
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --fs-hero: clamp(3.25rem, 8vw, 6rem);
+  --fs-h2: clamp(2.25rem, 5vw, 3.5rem);
+  --fs-h3: clamp(1.5rem, 2.6vw, 1.875rem);
+  --fs-lead: clamp(1.25rem, 2.2vw, 1.625rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.9375rem;
+  --fs-mono: 0.8125rem;
+
+  --space-section: clamp(4.5rem, 10vw, 7rem);
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --max-width: 80rem;
+  --header-h: 4.5rem;
+
+  --radius: 6px;
+  --radius-lg: 10px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f6f3ee;
+  --surface: #efebe4;
+  --surface-2: #e7e2d9;
+  --line: #ddd7cc;
+  --line-strong: #c4bdb0;
+  --text: #1a1916;
+  --text-2: #3a3833;
+  --muted: #5f5c55;
+  --faint: #8a857b;
+  --accent: #e8a33d;
+  --accent-ink: #1a1916;
+  --accent-text: #8f5a0a;
+}

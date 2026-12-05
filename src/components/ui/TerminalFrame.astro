@@ -1,0 +1,56 @@
+---
+/** Marco tipo ventana de terminal / editor. */
+interface Props {
+  filename: string;
+  class?: string;
+}
+
+const { filename, class: className } = Astro.props;
+---
+
+<div class:list={['terminal', className]}>
+  <div class="terminal__bar" aria-hidden="true">
+    <span class="terminal__dot"></span>
+    <span class="terminal__dot"></span>
+    <span class="terminal__dot terminal__dot--accent"></span>
+    <span class="mono terminal__name">{filename}</span>
+  </div>
+  <div class="terminal__body">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .terminal {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .terminal__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.375rem;
+    padding-inline: 0.875rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .terminal__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+
+  .terminal__dot--accent {
+    background: var(--accent);
+  }
+
+  .terminal__name {
+    margin-left: 0.625rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+</style>

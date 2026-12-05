@@ -1,0 +1,107 @@
+---
+import type { Lang } from '../../i18n/config';
+import { getContent, t } from '../../i18n/utils';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { sectionIndex } from '../layout/sections';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { about } = getContent(lang);
+---
+
+<section id="sobre-mi" class="section" aria-labelledby="sobre-mi-titulo">
+  <div class="container about">
+    <SectionHeading
+      id="sobre-mi-titulo"
+      index={sectionIndex('sobre-mi')}
+      path={t(lang, 'about.path')}
+      title={t(lang, 'about.title')}
+      accent={t(lang, 'about.titleAccent')}
+    />
+
+    <div class="about__body">
+      <div class="prose about__text" data-reveal>
+        {about.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+
+      <div class="about__goals" data-reveal>
+        <p class="mono about__label">{t(lang, 'about.goals')}</p>
+        <p>{about.goals}</p>
+      </div>
+
+      <dl class="about__facts" data-reveal>
+        {
+          about.facts.map((f) => (
+            <div>
+              <dt class="mono">{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .about__body {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .about__text {
+    font-size: 1.125rem;
+  }
+
+  .about__goals {
+    display: grid;
+    gap: 0.625rem;
+    max-width: 68ch;
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--accent);
+    color: var(--text-2);
+  }
+
+  .about__label {
+    color: var(--accent-text);
+  }
+
+  .about__facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .about__facts dt {
+    color: var(--muted);
+  }
+
+  .about__facts dd {
+    margin-top: 0.375rem;
+    font-size: var(--fs-small);
+    color: var(--text);
+  }
+
+  @media (max-width: 900px) {
+    .about {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .about__facts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

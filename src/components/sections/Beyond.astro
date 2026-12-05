@@ -1,0 +1,185 @@
+---
+import { Image } from 'astro:assets';
+import type { Lang } from '../../i18n/config';
+import { getContent, t } from '../../i18n/utils';
+import SectionHeading from '../ui/SectionHeading.astro';
+import TerminalFrame from '../ui/TerminalFrame.astro';
+import { sectionIndex } from '../layout/sections';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { interests, companion } = getContent(lang);
+const letters = 'abcdefghijklmnopqrstuvwxyz';
+const fileName = companion ? `${companion.name.toLowerCase()}.json` : '';
+---
+
+<section id="mas-alla" class="section" aria-labelledby="mas-alla-titulo">
+  <div class="container beyond">
+    <SectionHeading
+      id="mas-alla-titulo"
+      index={sectionIndex('mas-alla')}
+      path={t(lang, 'beyond.path')}
+      title={t(lang, 'beyond.title')}
+      accent={t(lang, 'beyond.titleAccent')}
+    />
+
+    <div class="beyond__layout">
+      {
+        companion && (
+          <figure class="beyond__companion" data-reveal>
+            {companion.photo ? (
+              <Image
+                class="beyond__photo"
+                src={companion.photo.src}
+                alt={companion.photo.alt}
+                widths={[400, 640, 880]}
+                sizes="(max-width: 900px) 90vw, 460px"
+              />
+            ) : (
+              <TerminalFrame filename={fileName}>
+                <pre class="mono beyond__code"><code>{'{'}
+  <span class="tk-prop">"{t(lang, 'beyond.keyName')}"</span>: <span class="tk-str">"{companion.name}"</span>,
+  <span class="tk-prop">"{t(lang, 'beyond.keyBreed')}"</span>: <span class="tk-str">"{companion.breed}"</span>,
+  <span class="tk-prop">"{t(lang, 'beyond.keyAge')}"</span>: <span class="tk-str">"{companion.age}"</span>{companion.role && (<>,{'\n  '}<span class="tk-prop">"{t(lang, 'beyond.keyRole')}"</span>: <span class="tk-str">"{companion.role}"</span></>)}
+{'}'}</code></pre>
+              </TerminalFrame>
+            )}
+            <figcaption class="beyond__caption">{companion.text}</figcaption>
+          </figure>
+        )
+      }
+
+      <ul role="list" class="interests">
+        {
+          interests.map((it, i) => (
+            <li class="interest" data-reveal>
+              <span class="mono interest__letter" aria-hidden="true">
+                {letters[i]}.
+              </span>
+              <div class="interest__body">
+                <span class="display interest__title">{it.title}</span>
+                {it.detail && <span class="interest__detail">{it.detail}</span>}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .beyond {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .beyond__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: clamp(2.5rem, 6vw, 4.5rem);
+    align-items: start;
+  }
+
+  .beyond__companion {
+    display: grid;
+    gap: 1rem;
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+
+  .beyond__photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+  }
+
+  .beyond__code {
+    margin: 0;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    font-size: clamp(0.78rem, 1.4vw, 0.875rem);
+    line-height: 1.9;
+    color: var(--text-2);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .tk-prop {
+    color: #8fa7c4;
+  }
+
+  :global([data-theme='light']) .tk-prop {
+    color: #3d5a80;
+  }
+
+  .tk-str {
+    color: var(--accent-text);
+  }
+
+  .beyond__caption {
+    color: var(--text-2);
+    font-size: var(--fs-small);
+    max-width: 44ch;
+  }
+
+  .interests {
+    display: grid;
+  }
+
+  .interest {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: baseline;
+    padding-block: 1.375rem;
+    border-top: 1px solid var(--line);
+    transition: padding-left 0.3s var(--ease);
+  }
+
+  .interest:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .interest:hover {
+    padding-left: 0.5rem;
+  }
+
+  .interest__letter {
+    color: var(--accent-text);
+  }
+
+  .interest__body {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .interest__title {
+    font-size: clamp(1.5rem, 2.8vw, 1.875rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    transition: color 0.2s ease;
+  }
+
+  .interest:hover .interest__title {
+    color: var(--accent-text);
+  }
+
+  .interest__detail {
+    color: var(--muted);
+    font-size: var(--fs-small);
+  }
+
+  @media (max-width: 900px) {
+    .beyond__layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .beyond__companion {
+      position: static;
+    }
+  }
+</style>

@@ -1,0 +1,79 @@
+---
+import type { Lang } from '../../i18n/config';
+import { t } from '../../i18n/utils';
+import { sections } from './sections';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<div id="menu-movil" class="mobile-menu" data-mobile-menu hidden>
+  <nav class="container" aria-label={t(lang, 'a11y.mainNav')}>
+    <ul role="list" class="mobile-menu__list">
+      {
+        sections.map((s) => (
+          <li>
+            <a class="mobile-menu__link" href={`#${s.id}`}>
+              <span class="mono mobile-menu__index">{s.index}</span>
+              <span class="display">{t(lang, s.label)}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</div>
+
+<style>
+  .mobile-menu {
+    position: absolute;
+    inset: 100% 0 auto;
+    height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    animation: menu-in 0.3s var(--ease);
+  }
+
+  .mobile-menu[hidden] {
+    display: none;
+  }
+
+  .mobile-menu__list {
+    padding-block: 1.5rem 3rem;
+  }
+
+  .mobile-menu__link {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 2rem;
+    transition: color 0.2s ease;
+  }
+
+  .mobile-menu__link:hover {
+    color: var(--accent-text);
+  }
+
+  .mobile-menu__index {
+    color: var(--accent-text);
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  @media (min-width: 1081px) {
+    .mobile-menu {
+      display: none !important;
+    }
+  }
+</style>

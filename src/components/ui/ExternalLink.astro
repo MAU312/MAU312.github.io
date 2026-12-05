@@ -1,0 +1,18 @@
+---
+import type { Lang } from '../../i18n/config';
+import { t } from '../../i18n/utils';
+
+interface Props {
+  href: string;
+  lang: Lang;
+  class?: string;
+  'aria-label'?: string;
+}
+
+const { href, lang, class: className, 'aria-label': ariaLabel } = Astro.props;
+---
+
+<a class={className} href={href} target="_blank" rel="noopener noreferrer" aria-label={ariaLabel}>
+  <slot />
+  {!ariaLabel && <span class="visually-hidden">{t(lang, 'a11y.newTab')}</span>}
+</a>
