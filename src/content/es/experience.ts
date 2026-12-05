@@ -4,7 +4,7 @@ export const experience: Experience[] = [
   {
     role: 'Pasantía TCU — Desarrollo full-stack de LMS y QA',
     organization: 'Centro Nacional de Alta Tecnología (CeNAT) — Laboratorio LANBA',
-    period: 'Nov 2025 — Nov 2026',
+    period: 'Jul 2026 — Oct 2026',
     note: '150 horas',
     highlights: [
       'Diseñé, desarrollé y probé un sistema LMS full-stack con Node.js, Express 5, MySQL y una SPA en JavaScript vanilla con Tailwind CSS.',

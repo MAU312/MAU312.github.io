@@ -3,6 +3,7 @@ import type { Education } from '../types';
 export const education: Education[] = [
   {
     degree: 'Licenciatura en Ingeniería en Sistemas de Computación con énfasis en Calidad del Software',
+    institution: 'Universidad Fidélitas',
     ongoing: true,
     location: 'San José, Costa Rica',
     details:

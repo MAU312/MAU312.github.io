@@ -34,7 +34,7 @@ Se publica en `https://mau312.github.io` (repositorio `MAU312/MAU312.github.io`,
 ## 3. Restricciones
 
 - GitHub Pages solo sirve archivos estáticos: sin PHP, sin base de datos, sin funciones de servidor.
-- El repositorio se recreó vacío; el historial antiguo (Imprenta4.0) no debe volver a subirse.
+- El repositorio se recreó vacío; el historial anterior no debe volver a subirse.
 - Mínimas dependencias.
 
 ## 4. Enfoques considerados

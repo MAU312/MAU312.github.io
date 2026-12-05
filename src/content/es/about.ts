@@ -10,6 +10,6 @@ export const about: About = {
   facts: [
     { label: 'formación', value: 'Universidad Fidélitas' },
     { label: 'ubicación', value: 'San José, Costa Rica' },
-    { label: 'idiomas', value: 'Español (nativo) · Inglés (B2)' },
+    { label: 'idiomas', value: 'Español (nativo) · Inglés (B1)' },
   ],
 };
