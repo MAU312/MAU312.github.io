@@ -50,3 +50,9 @@ test('enlaces externos seguros', () => {
 test('todas las imágenes tienen alt', () => {
   for (const img of html.match(/<img\b[^>]*>/g) ?? []) assert.match(img, /\salt="/, img);
 });
+
+test('botón de CV con descarga y archivo existente', () => {
+  const a = html.match(/<a\b[^>]*href="\/cv\/[^"]+\.pdf"[^>]*>/);
+  assert.ok(a, 'falta el enlace al CV');
+  assert.match(a[0], /\sdownload/);
+});

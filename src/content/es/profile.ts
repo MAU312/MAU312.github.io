@@ -12,7 +12,7 @@ export const profile: Profile = {
     'Ingeniero en Sistemas de Computación graduado de la Universidad Fidélitas y cursando la Licenciatura con énfasis en Calidad del Software. Combino desarrollo full-stack (Node.js, Express, MySQL, MongoDB) con pruebas automatizadas, análisis de seguridad y pruebas de carga para construir software confiable y bien estructurado.',
   location: 'San José, Costa Rica',
   // photo: { src: import('../../assets/images/retrato.jpg'), alt: '…' },  ← se añade cuando llegue la foto
-  // cvUrl: '/cv/mauricio-hidalgo-garzon-cv.pdf',                         ← se activa cuando se confirme el PDF
+  cvUrl: '/cv/mauricio-hidalgo-garzon-cv.pdf',
   focus: ['QA', 'pruebas automatizadas', 'full-stack'],
   outside: ['running', 'videojuegos', 'anime', 'cine IMAX', 'Pokémon TCG', 'Cooper'],
 };
